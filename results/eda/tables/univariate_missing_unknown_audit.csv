@@ -1,0 +1,16 @@
+column,full_unknown_before_recode,full_unknown_after_recode,train_unknown_after_recode,train_unknown_pct
+special_conditions_at_site,61971,61971,46463,61.38
+second_road_class,11167,11167,8388,11.08
+trunk_road_flag,7080,7080,5269,6.96
+junction_detail,7007,7007,5233,6.91
+pedestrian_crossing,4046,4046,2991,3.95
+weather_conditions,3145,3145,2342,3.09
+carriageway_hazards,3083,3083,2268,3.0
+junction_control,44489,2850,2136,2.82
+road_type,2568,2568,1912,2.53
+road_surface_conditions,2374,2374,1776,2.35
+light_conditions,6,6,6,0.01
+speed_limit,3,3,3,0.0
+urban_or_rural_area,3,3,2,0.0
+day_of_week,0,0,0,0.0
+first_road_class,0,0,0,0.0

@@ -1,0 +1,6 @@
+level,binary_target,train_count,train_share_pct
+Fatal (1),1,1148,1.52
+Serious (2),1,17654,23.32
+Slight (3),0,56893,75.16
+Combined Positive (Fatal + Serious = 1),1,18802,24.84
+Majority Baseline (Always Slight = 0),0,56893,75.16

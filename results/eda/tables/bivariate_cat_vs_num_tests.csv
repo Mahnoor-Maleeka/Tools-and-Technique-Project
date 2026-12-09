@@ -1,0 +1,4 @@
+test_scope,parametric_test,parametric_p,parametric_effect,assumption_check,rank_test,rank_p,rank_effect
+speed_limit ~ serious_or_fatal (1 vs 0),Welch t=21.77 (Student t=22.48),3.05971881731184e-104,"Cohen d=0.189, Hedges g=0.189","Shapiro W=(0.826, 0.780, p<1e-4); Levene F=343.4 (p=1.70e-76)",Mann-Whitney U=588467985,4.952818981271614e-109,Pr(Severe > Slight)=0.550
+speed_limit ~ collision_severity (Fatal/Serious/Slight),"One-way ANOVA F(2, 75689)=500.07",1.7630317448216218e-216,"eta^2=0.0130, omega^2=0.0130",Discrete 6-level mph values; Welch/rank test required,Kruskal-Wallis H=893.26 (df=2),1.0726842442071214e-194,Confirmed across all 3 pairs via Tukey HSD
+speed_limit ~ road_type (6 levels),"One-way ANOVA F(5, 75686)=2175.98",0.0,"eta^2=0.1257, omega^2=0.1256",Substantial between-road-type speed differences,Kruskal-Wallis H=8986.71 (df=5),0.0,Strong structural link (collinearity check)

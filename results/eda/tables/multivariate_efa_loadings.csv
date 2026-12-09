@@ -1,0 +1,13 @@
+indicator,F1: Rural High-Speed Corridor,F2: Darkness & Night Hours,F3: Adverse Weather & Wet Road,F4: Urban Junction Geometry,Communality_h2,Uniqueness_psi
+speed_limit,0.871,0.017,0.056,-0.177,0.793,0.207
+is_rural,0.795,-0.007,0.038,0.088,0.641,0.359
+is_dark,-0.02,0.902,0.133,-0.022,0.832,0.168
+is_dark_unlit,0.342,0.449,0.082,0.111,0.337,0.663
+is_wet_or_icy,0.069,0.119,0.859,0.021,0.757,0.243
+is_adverse_weather,0.017,0.078,0.726,-0.031,0.535,0.465
+is_at_junction,-0.288,-0.03,-0.011,0.209,0.128,0.872
+is_trunk_road,0.435,0.01,0.01,-0.475,0.415,0.585
+is_weekend,0.038,0.081,-0.024,0.002,0.009,0.991
+is_night_hour,0.014,0.54,0.011,-0.017,0.292,0.708
+is_single_carriageway,-0.083,-0.024,0.009,0.667,0.453,0.547
+has_ped_crossing,-0.344,0.006,0.011,-0.101,0.129,0.871

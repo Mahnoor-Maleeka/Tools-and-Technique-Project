@@ -1,0 +1,4 @@
+comparison,mean_diff_mph,ci95_low,ci95_high,p_adj
+Fatal (1) - Serious (2),9.753,8.722,10.784,0.0
+Fatal (1) - Slight (3),11.898,10.889,12.908,0.0
+Serious (2) - Slight (3),2.145,1.854,2.437,0.0

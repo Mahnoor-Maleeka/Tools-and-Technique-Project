@@ -1,0 +1,45 @@
+column,dtype,nunique,raw_nulls,sentinel_minus1_or_missing_codes,association_type,target_association,abs_association,audit_group,status,reason
+collision_index,str,100927,0,0,ID / Ultra-High-Card,,,Target / ID,Excluded (ID),Unique primary key identifying each collision row.
+collision_year,int64,1,0,0,Cramér's V,0.0,0.0,Identifier / Constant,Removed (Identifier/Constant),"Constant value 2024 across all 100,927 rows; carries zero predictive variance."
+collision_ref_no,str,100927,0,0,ID / Ultra-High-Card,,,Identifier / Constant,Removed (Identifier/Constant),Police force collision reference string (unique per row); pure identifier.
+location_easting_osgr,int64,82639,0,0,Pearson r,-0.0657,0.0657,Geographic / Admin,Removed (Location),"Fine-grained OSGR Easting coordinate (82,639 unique values); excluded by design to model road/weather/time conditions."
+location_northing_osgr,int64,83251,0,0,Pearson r,0.1061,0.1061,Geographic / Admin,Removed (Location),"Fine-grained OSGR Northing coordinate (83,251 unique values); excluded by design."
+longitude,float64,87349,0,0,Pearson r,-0.0676,0.0676,Geographic / Admin,Removed (Location),"Exact GPS longitude (87,349 unique values); excluded by choice so model generalizes beyond local hotspots."
+latitude,float64,81912,0,0,Pearson r,0.1058,0.1058,Geographic / Admin,Removed (Location),"Exact GPS latitude (81,912 unique values); excluded by choice."
+police_force,int64,44,0,0,Pearson r,0.0809,0.0809,Geographic / Admin,Removed (Location),44 police force jurisdictions; excluded by choice (also correlates with CRASH reporting differences).
+collision_severity,int64,3,0,0,Cramér's V,1.0,1.0,Target / ID,Excluded (Target),"Raw 3-class target (1=Fatal, 2=Serious, 3=Slight) used only to build binary serious_or_fatal."
+number_of_vehicles,int64,15,0,0,Pearson r,-0.0622,0.0622,Non-Condition (Choice),Removed (Out-of-Scope),"Crash participant count rather than pre-crash road, weather, or time condition; excluded by choice."
+number_of_casualties,int64,17,0,0,Pearson r,0.0896,0.0896,Leakage (Post-Event),Removed (Leakage),Post-crash casualty count outcome; more casualties mechanically raise the chance of >=1 serious/fatal injury.
+date,str,366,0,0,Cramér's V,0.0835,0.0835,Retained Pre-Crash,Kept (-> month),Transformed into integer calendar month (1-12); raw date dropped after extraction.
+day_of_week,int64,7,0,0,Cramér's V,0.0401,0.0401,Retained Pre-Crash,Kept,Day of week (1=Sunday to 7=Saturday); pre-crash temporal condition.
+time,str,1439,0,0,Cramér's V,0.1441,0.1441,Retained Pre-Crash,Kept (-> hour),Transformed into integer collision hour (0-23); raw time dropped after extraction.
+local_authority_district,int64,1,0,100927,Cramér's V,0.0,0.0,Geographic / Admin,Removed (Location),Constant (-1) in the 2024 STATS19 release after ONS code migration.
+local_authority_ons_district,str,351,0,0,Cramér's V,0.1896,0.1896,Geographic / Admin,Removed (Location),351 ONS district codes; high-cardinality administrative geography excluded by choice.
+local_authority_highway,str,208,0,0,Cramér's V,0.1828,0.1828,Geographic / Admin,Removed (Location),208 legacy highway authority codes; administrative geography excluded by choice.
+local_authority_highway_current,str,207,0,0,Cramér's V,0.1827,0.1827,Geographic / Admin,Removed (Location),207 current highway authority codes; administrative geography excluded by choice.
+first_road_class,int64,6,0,0,Cramér's V,0.0349,0.0349,Retained Pre-Crash,Kept,"Road hierarchy class (Motorway, A(M), A, B, C, Unclassified); pre-crash road condition."
+first_road_number,int64,3102,0,0,Pearson r,0.0265,0.0265,Identifier / Constant,Removed (Identifier/Constant),"High-cardinality road route number (3,102 unique values); acts as sparse location ID."
+road_type,int64,6,0,2568,Cramér's V,0.0924,0.0924,Retained Pre-Crash,Kept,"Road geometry/type (Roundabout, One-way, Dual, Single, Slip road); pre-crash road condition."
+speed_limit,int64,7,0,3,Pearson r,0.0807,0.0807,Retained Pre-Crash,Kept (Numeric),Posted speed limit in mph (20-70); sole numeric feature imputed & scaled on train only.
+junction_detail_historic,int64,11,0,59602,Cramér's V,0.1221,0.1221,Historic 2024 Spec,Removed (Superseded),Legacy pre-2024 junction code column replaced by junction_detail in 2024 STATS19 schema.
+junction_detail,int64,8,0,7007,Cramér's V,0.0618,0.0618,Retained Pre-Crash,Kept,Junction layout (2024 STATS19 codes); pre-crash road condition.
+junction_control,int64,6,0,44489,Cramér's V,0.0884,0.0884,Retained Pre-Crash,Kept,Junction traffic control (Unknown recoded to 0 where junction_detail==0); pre-crash road condition.
+second_road_class,int64,8,0,11167,Cramér's V,0.0644,0.0644,Retained Pre-Crash,Kept,Intersecting road class at junctions; pre-crash road condition (note secondary reporting confounder).
+second_road_number,int64,2532,0,24015,Pearson r,-0.011,0.011,Identifier / Constant,Removed (Identifier/Constant),"High-cardinality secondary road route number (2,532 unique values); sparse location ID."
+pedestrian_crossing_human_control_historic,int64,5,0,59298,Cramér's V,0.1196,0.1196,Historic 2024 Spec,Removed (Superseded),Legacy pre-2024 crossing human control column replaced by pedestrian_crossing.
+pedestrian_crossing_physical_facilities_historic,int64,8,0,59305,Cramér's V,0.1219,0.1219,Historic 2024 Spec,Removed (Superseded),Legacy pre-2024 crossing physical facilities column replaced by pedestrian_crossing.
+pedestrian_crossing,int64,10,0,4046,Cramér's V,0.0944,0.0944,Retained Pre-Crash,Kept,Pedestrian crossing facility within 50m (2024 STATS19 codes); pre-crash road condition.
+light_conditions,int64,6,0,6,Cramér's V,0.0629,0.0629,Retained Pre-Crash,Kept,Ambient daylight / darkness & street-lighting state; pre-crash environmental condition.
+weather_conditions,int64,9,0,3145,Cramér's V,0.0604,0.0604,Retained Pre-Crash,Kept,"Weather state (fine, rain, snow, fog, high winds); pre-crash environmental condition."
+road_surface_conditions,int64,7,0,2374,Cramér's V,0.0633,0.0633,Retained Pre-Crash,Kept,"Road surface state (dry, wet, snow, frost/ice, flood); pre-crash environmental condition."
+special_conditions_at_site,int64,10,0,61971,Cramér's V,0.1142,0.1142,Retained Pre-Crash,Kept (Proxy Flagged),Site works/defects; retained in pipeline but flagged for severe CRASH reporting-system proxy (V=0.946).
+carriageway_hazards_historic,int64,8,0,59300,Cramér's V,0.1131,0.1131,Historic 2024 Spec,Removed (Superseded),Legacy pre-2024 hazards column replaced by carriageway_hazards.
+carriageway_hazards,int64,14,0,3083,Cramér's V,0.0787,0.0787,Retained Pre-Crash,Kept,Pre-existing carriageway obstructions/hazards (2024 STATS19 codes); pre-crash road condition.
+urban_or_rural_area,int64,3,0,3,Cramér's V,0.0779,0.0779,Retained Pre-Crash,Kept,Urban (1) vs Rural (2) road environment classification; pre-crash condition.
+did_police_officer_attend_scene_of_accident,int64,3,0,0,Pearson r,-0.1979,0.1979,Leakage (Post-Event),Removed (Leakage),Post-crash response outcome; police attend virtually all fatal/serious crashes vs fewer slight crashes.
+trunk_road_flag,int64,3,0,7080,Cramér's V,0.0922,0.0922,Retained Pre-Crash,Kept,Whether collision occurred on a trunk road; pre-crash road condition.
+lsoa_of_accident_location,str,27200,0,0,ID / Ultra-High-Card,,,Geographic / Admin,Removed (Location),"27,200 Lower Layer Super Output Area codes; ultra-high-cardinality spatial ID."
+enhanced_severity_collision,int64,6,0,41630,Pearson r,0.4046,0.4046,Leakage (Post-Event),Removed (Leakage),Post-event enhanced injury severity sub-classification derived after clinical/police severity coding.
+collision_injury_based,int64,2,0,0,Pearson r,0.0999,0.0999,Leakage (Post-Event),Removed (Leakage),Post-event CRASH vs non-CRASH injury-based severity reporting flag (tied to severity recording).
+collision_adjusted_severity_serious,float64,10615,0,0,Pearson r,0.954,0.954,Leakage (Post-Event),Removed (Leakage),DfT post-hoc modelled probability that the collision is Serious; encodes target directly (r ~ +0.954).
+collision_adjusted_severity_slight,float64,10615,0,0,Pearson r,-0.9952,0.9952,Leakage (Post-Event),Removed (Leakage),DfT post-hoc modelled probability that the collision is Slight; encodes target directly (r ~ -0.995).

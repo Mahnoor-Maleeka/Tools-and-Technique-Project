@@ -1,0 +1,7 @@
+contrast,n_total,exposed_risk_pct,reference_risk_pct,phi,relative_risk_RR,odds_ratio_OR,or_ci95_low,or_ci95_high,p_value
+High Speed (>=60 mph) vs Urban/Low (<=30 mph),65426,32.11,22.53,0.0905,1.425,1.626,1.56,1.695,2.0113508946241235e-118
+"Darkness (Unlit/No Lighting: 5,6) vs Daylight (1)",58504,34.34,23.69,0.0681,1.45,1.685,1.583,1.794,5.607824322715105e-61
+Rural (2) vs Urban (1),75693,29.63,22.44,0.0785,1.321,1.456,1.407,1.506,1.5476985104208412e-103
+"Not at Junction (0) vs At Junction (13,16,17,18,19)",70462,26.93,24.11,0.0323,1.117,1.16,1.121,1.2,1.0579411173061805e-17
+Trunk Road (1) vs Non-Trunk (2),70426,23.3,23.81,0.0031,0.978,0.972,0.907,1.041,0.41797142695904377
+special_conditions Unknown vs Known [CRASH Proxy],75695,27.54,20.55,0.0787,1.34,1.469,1.418,1.521,6.254507570938433e-104

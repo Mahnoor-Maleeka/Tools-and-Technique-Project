@@ -1,0 +1,13 @@
+component,eigenvalue,variance_explained_pct,cumulative_variance_pct,kaiser_gt_1
+PC1,2.5646,21.37,21.37,True
+PC2,1.8918,15.76,37.14,True
+PC3,1.4068,11.72,48.86,True
+PC4,1.2555,10.46,59.32,True
+PC5,0.9861,8.22,67.54,False
+PC6,0.8758,7.3,74.84,False
+PC7,0.766,6.38,81.22,False
+PC8,0.6406,5.34,86.56,False
+PC9,0.5477,4.56,91.12,False
+PC10,0.4277,3.56,94.69,False
+PC11,0.3571,2.98,97.66,False
+PC12,0.2806,2.34,100.0,False

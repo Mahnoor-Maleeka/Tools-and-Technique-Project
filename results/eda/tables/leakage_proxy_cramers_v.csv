@@ -1,0 +1,18 @@
+feature,V_clean_vs_collision_injury_based,V_clean_vs_enhanced_severity_collision,V_clean_vs_did_police_officer_attend_scene_of_accident,V_clean_vs_number_of_casualties,V_clean_vs_collision_severity,V_raw_vs_collision_injury_based,max_V_with_leak_cols,proxy_flag
+special_conditions_at_site,0.9463,0.4232,0.0453,0.0225,0.0561,1.0,0.9463,HIGH PROXY RISK
+second_road_class,0.537,0.2423,0.073,0.0327,0.0575,0.537,0.537,MODERATE CONFOUNDER
+speed_limit,0.3405,0.1605,0.1897,0.0847,0.0874,0.3405,0.3405,MODERATE CONFOUNDER
+pedestrian_crossing,0.2104,0.0955,0.2812,0.0364,0.068,0.2751,0.2812,LOW
+carriageway_hazards,0.1074,0.0514,0.2287,0.0249,0.057,0.1448,0.2287,LOW
+first_road_class,0.2271,0.1048,0.0772,0.0561,0.0393,0.2271,0.2271,LOW
+road_surface_conditions,0.1102,0.0509,0.2081,0.0326,0.0455,0.1712,0.2081,LOW
+road_type,0.1917,0.0897,0.2037,0.0441,0.0679,0.1917,0.2037,LOW
+junction_control,0.1974,0.0915,0.1985,0.0336,0.0712,0.2399,0.1985,LOW
+weather_conditions,0.1122,0.0524,0.169,0.0277,0.0445,0.1122,0.169,LOW
+urban_or_rural_area,0.1639,0.129,0.1397,0.1179,0.0706,0.1639,0.1639,LOW
+junction_detail,0.1396,0.0685,0.127,0.0292,0.0536,0.1396,0.1396,LOW
+trunk_road_flag,0.1276,0.1142,0.106,0.0745,0.0718,0.1276,0.1276,LOW
+light_conditions,0.0686,0.0455,0.1074,0.0366,0.0578,0.0686,0.1074,LOW
+hour,0.0374,0.0377,0.0775,0.0204,0.0502,0.0374,0.0775,LOW
+day_of_week,0.0082,0.0194,0.0423,0.0285,0.0298,0.0082,0.0423,LOW
+month,0.0321,0.0204,0.0337,0.0143,0.0225,0.0321,0.0337,LOW

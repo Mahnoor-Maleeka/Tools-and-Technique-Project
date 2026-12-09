@@ -1,0 +1,40 @@
+{
+  "title": "Predicting Serious and Fatal Road Collisions from Road, Weather and Time Conditions",
+  "group": [
+    {
+      "name": "Sahib Dino",
+      "reg_id": "REG_ID",
+      "programme": "MSDS",
+      "owns": ["data acquisition", "data cleaning and preprocessing", "spark pipeline", "feature engineering", "run_all and reproducibility"]
+    },
+    {
+      "name": "Mahnoor",
+      "reg_id": "REG_ID",
+      "programme": "MSDS",
+      "owns": ["EDA", "leakage audit", "report"]
+    },
+    {
+      "name": "Kinza Abbasi",
+      "reg_id": "REG_ID",
+      "programme": "MSDS",
+      "owns": ["MLlib model", "MLlib hyperparameter tuning", "baseline"]
+    },
+    {
+      "name": "Ibrahim Irfan",
+      "reg_id": "581515",
+      "programme": "MSDS",
+      "owns": ["alternative model", "alternative model hyperparameter tuning", "evaluation and bootstrap", "model comparison", "slides"]
+    }
+  ],
+  "problem": "classification",
+  "target": "serious_or_fatal",
+  "id_column": "collision_index",
+  "primary_metric": "f1_macro",
+  "dataset": {
+    "file": "data/dft-road-casualty-statistics-collision-2024.csv",
+    "source": "UK Department for Transport, STATS19 road safety open data, collisions 2024 (Open Government Licence v3): https://data.dft.gov.uk/road-accidents-safety-data/dft-road-casualty-statistics-collision-2024.csv. Target serious_or_fatal = 1 if collision_severity is 1 (fatal) or 2 (serious), else 0.",
+    "rows": 100927,
+    "features": 22
+  },
+  "entry_point": "run_all.py"
+}

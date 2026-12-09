@@ -1,0 +1,11 @@
+feature,group,type,test_f1_macro_dt_depth3,test_f1_macro_logreg_balanced
+collision_adjusted_severity_slight,Leakage (Post-Event),numeric,1.0,0.9998
+collision_adjusted_severity_serious,Leakage (Post-Event),numeric,0.9808,0.9782
+enhanced_severity_collision,Leakage (Post-Event),categorical,0.8579,0.8752
+did_police_officer_attend_scene_of_accident,Leakage (Post-Event),categorical,0.4291,0.4768
+collision_injury_based,Leakage (Post-Event),categorical,0.4291,0.4828
+number_of_casualties,Leakage (Post-Event),numeric,0.4332,0.5283
+speed_limit,Retained Pre-Crash,numeric,0.4291,0.5363
+special_conditions_at_site,Retained (Proxy Flagged),categorical,0.4291,0.4827
+urban_or_rural_area,Retained Pre-Crash,categorical,0.4291,0.5332
+light_conditions,Retained Pre-Crash,categorical,0.4291,0.5171

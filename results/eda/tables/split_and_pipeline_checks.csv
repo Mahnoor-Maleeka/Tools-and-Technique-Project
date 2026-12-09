@@ -1,0 +1,11 @@
+check,value,status
+Disjoint Train & Test IDs,overlap=0,PASS
+Row Conservation,"train=75695, test=25232, total=100927",PASS
+"Test Share in [0.10, 0.40]",0.2500,PASS
+Stratified Positive Rate Balance,"overall=0.2484, train=0.2484, test=0.2484, max_diff=0.000012",PASS
+Train-Only Imputer Median (speed_limit),"train_median=30.0, missing_train=3, missing_test=0",PASS
+Train-Only StandardScaler Mean/Std (ddof=1),"train=(35.899, 14.540) vs full=(35.881, 14.535)",PASS
+Spark Physical Plan: LeftSemi test_ids Before Imputer(30.0),"test_ids_in_plan=True, LeftSemi=True, median_30=True, dag_order_ok=True",PASS
+Hour Extraction vs Raw 'time' String (Sec 9 #1),mismatches=0 / 100927,PASS
+Unseen Test Categories Scan (Sec 9 #2),total_test_rows_landing_in_unseen_bucket=0,PASS
+"4,500 junction_detail==0 With Real Control (Sec 9 #3)","rows=4500; historic roundabout/slip (codes 1,2,5)=4447; road_type roundabout/slip (1,7)=2585",PASS
